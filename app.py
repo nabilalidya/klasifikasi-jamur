@@ -12,144 +12,33 @@ st.set_page_config(
     layout="wide"
 )
 
-st.markdown(
-    """
-    <style>
-    /* Hilangkan putih: Full gradasi biru muda lembut */
-    .stApp {
-        background: linear-gradient(180deg, #DBEAFE 0%, #BFDBFE 50%, #E0F2FE 100%);
-        color: #0B192C;
-    }
-    header[data-testid="stHeader"] {
-        background-color: rgba(219, 234, 254, 0.8);
-    }
-    
-    /* Banner Utama Navy Gradasi Biru */
-    .hero-banner {
-        background: linear-gradient(135deg, #091526 0%, #172E4D 55%, #1D4ED8 100%);
-        padding: 2.2rem 2.5rem;
-        border-radius: 18px;
-        color: #FFFFFF;
-        margin-bottom: 1.2rem;
-        border: 1px solid #38BDF8;
-        box-shadow: 0 12px 28px rgba(9, 21, 38, 0.22);
-    }
-    .hero-badge {
-        background-color: rgba(56, 189, 248, 0.2);
-        color: #BAE6FD;
-        padding: 5px 14px;
-        border-radius: 20px;
-        font-size: 0.78rem;
-        font-weight: 700;
-        letter-spacing: 0.6px;
-        display: inline-block;
-        margin-bottom: 0.7rem;
-        border: 1px solid #38BDF8;
-    }
-    .hero-title {
-        font-size: 2.15rem;
-        font-weight: 800;
-        margin: 0;
-        color: #FFFFFF;
-    }
-    .hero-subtitle {
-        font-size: 1rem;
-        color: #E0F2FE;
-        margin-top: 0.45rem;
-        margin-bottom: 0;
-    }
-
-    /* Kotak Peringatan Biru Muda & Navy */
-    .disclaimer-box {
-        background: linear-gradient(90deg, #172E4D 0%, #1E3A8A 100%);
-        border-left: 6px solid #38BDF8;
-        color: #F0F9FF;
-        padding: 0.95rem 1.3rem;
-        border-radius: 12px;
-        font-size: 0.9rem;
-        margin-bottom: 1.5rem;
-        box-shadow: 0 4px 12px rgba(9, 21, 38, 0.12);
-    }
-
-    /* Header Section Form */
-    .form-header {
-        background-color: #0B192C;
-        color: #E0F2FE;
-        padding: 0.7rem 1.1rem;
-        border-radius: 10px 10px 0 0;
-        font-weight: 700;
-        font-size: 1rem;
-        border-bottom: 3px solid #38BDF8;
-        margin-top: 0.5rem;
-    }
-
-    /* Styling Container Form & Selectbox (Tanpa Putih) */
-    div[data-testid="stVerticalBlockBorderWrapper"] {
-        background-color: rgba(186, 230, 253, 0.55);
-        border: 1.5px solid #1E3A8A;
-        border-radius: 14px;
-        padding: 1rem;
-    }
-    label[data-testid="stWidgetLabel"] p {
-        color: #0B192C !important;
-        font-weight: 600 !important;
-        font-size: 0.9rem !important;
-    }
-    div[data-baseweb="select"] > div {
-        background-color: #E0F2FE !important;
-        border: 1.5px solid #1E3A8A !important;
-        border-radius: 8px !important;
-        color: #0B192C !important;
-        font-weight: 500 !important;
-    }
-
-    /* Tombol Prediksi Navy */
-    div.stButton > button:first-child {
-        background: linear-gradient(90deg, #091526 0%, #1E3A8A 50%, #0284C7 100%);
-        color: #FFFFFF;
-        font-weight: 800;
-        border: 1.5px solid #7DD3FC;
-        padding: 0.85rem 2rem;
-        border-radius: 12px;
-        width: 100%;
-        font-size: 1.1rem;
-        margin-top: 1rem;
-        box-shadow: 0 8px 20px rgba(9, 21, 38, 0.25);
-    }
-    div.stButton > button:first-child:hover {
-        background: linear-gradient(90deg, #1E3A8A 0%, #0284C7 100%);
-        border-color: #FFFFFF;
-    }
-
-    /* Kartu Hasil Prediksi */
-    .result-safe {
-        background: linear-gradient(135deg, #0284C7 0%, #0369A1 100%);
-        border: 2px solid #BAE6FD;
-        padding: 1.6rem;
-        border-radius: 14px;
-        color: #FFFFFF;
-        box-shadow: 0 8px 20px rgba(2, 132, 199, 0.25);
-    }
-    .result-poison {
-        background: linear-gradient(135deg, #091526 0%, #172554 100%);
-        border: 2px solid #38BDF8;
-        padding: 1.6rem;
-        border-radius: 14px;
-        color: #F0F9FF;
-        box-shadow: 0 8px 20px rgba(9, 21, 38, 0.3);
-    }
-    .metrics-box {
-        background: linear-gradient(135deg, #172E4D 0%, #0B192C 100%);
-        border: 1.5px solid #38BDF8;
-        padding: 1.5rem;
-        border-radius: 14px;
-        color: #E0F2FE;
-        box-shadow: 0 8px 20px rgba(9, 21, 38, 0.2);
-    }
-    </style>
-    """,
-    unsafe_allow_html=True
-)
+st.markdown("""
+<style>
+.stApp {
+    background: linear-gradient(180deg, #DBEAFE 0%, #BFDBFE 100%);
+}
+div[data-testid="stVerticalBlockBorderWrapper"] {
+    background-color: #93C5FD;
+    border: 2px solid #0B192C;
+    border-radius: 12px;
+    padding: 12px;
+}
+div.stButton > button {
+    background-color: #0B192C;
+    color: #E0F2FE;
+    font-weight: bold;
+    border: 2px solid #1D4ED8;
+    border-radius: 10px;
+    padding: 0.6rem 1.5rem;
+    width: 100%;
+    font-size: 1.05rem;
+}
+div.stButton > button:hover {
+    background-color: #1E3A8A;
+    color: #FFFFFF;
+}
+</style>
+""", unsafe_allow_html=True)
 
 MAPPING = {
     "cap-shape": {
@@ -274,3 +163,78 @@ def load_and_train_model():
     }
     return rf, X_encoded.columns, metrics
 
+model, feature_columns, metrics = load_and_train_model()
+
+with st.container(border=True):
+    st.title("🍄 MycoGuard: Klasifikasi Keamanan Konsumsi Jamur")
+    st.subheader("Implementasi Algoritma Random Forest Classifier berdasarkan Ciri Fisik Morfologi")
+    st.caption("Disusun oleh: Nabila Lidya Ananda (2455301132) • Kelas 3 TIE • Politeknik Caltex Riau")
+
+st.info("ℹ️ **Catatan Akademik:** Aplikasi ini merupakan prototipe eksperimen mata kuliah Machine Learning menggunakan dataset UCI Mushroom Classification (8.124 sampel) dan bukan pengganti verifikasi ahli mikologi di lapangan.")
+
+st.subheader("📋 Input Parameter Morfologi Jamur (21 Atribut)")
+
+user_input = {}
+col1, col2, col3 = st.columns(3)
+
+with col1:
+    with st.container(border=True):
+        st.markdown("#### 1. Tudung, Aroma & Habitat")
+        for feat, label in [
+            ("odor", "Aroma / Bau Jamur (Odor)"),
+            ("cap-shape", "Bentuk Tudung (Cap Shape)"),
+            ("cap-surface", "Permukaan Tudung (Cap Surface)"),
+            ("cap-color", "Warna Tudung (Cap Color)"),
+            ("bruises", "Memar pada Tubuh (Bruises)"),
+            ("spore-print-color", "Warna Jejak Spora (Spore Print)"),
+            ("habitat", "Habitat Tumbuh (Habitat)")
+        ]:
+            choice = st.selectbox(label, list(MAPPING[feat].keys()), key=feat)
+            user_input[feat] = MAPPING[feat][choice]
+
+with col2:
+    with st.container(border=True):
+        st.markdown("#### 2. Insang, Populasi & Selubung")
+        for feat, label in [
+            ("gill-color", "Warna Insang (Gill Color)"),
+            ("gill-size", "Ukuran Insang (Gill Size)"),
+            ("gill-spacing", "Jarak Antar-Insang (Gill Spacing)"),
+            ("gill-attachment", "Perlekatan Insang (Gill Attachment)"),
+            ("population", "Pola Populasi (Population)"),
+            ("veil-color", "Warna Selubung (Veil Color)"),
+            ("ring-number", "Jumlah Cincin (Ring Number)")
+        ]:
+            choice = st.selectbox(label, list(MAPPING[feat].keys()), key=feat)
+            user_input[feat] = MAPPING[feat][choice]
+
+with col3:
+    with st.container(border=True):
+        st.markdown("#### 3. Batang & Tipe Cincin")
+        for feat, label in [
+            ("stalk-shape", "Bentuk Batang (Stalk Shape)"),
+            ("stalk-root", "Bentuk Akar Batang (Stalk Root)"),
+            ("stalk-surface-above-ring", "Permukaan Batang Atas Cincin"),
+            ("stalk-surface-below-ring", "Permukaan Batang Bawah Cincin"),
+            ("stalk-color-above-ring", "Warna Batang Atas Cincin"),
+            ("stalk-color-below-ring", "Warna Batang Bawah Cincin"),
+            ("ring-type", "Tipe Cincin (Ring Type)")
+        ]:
+            choice = st.selectbox(label, list(MAPPING[feat].keys()), key=feat)
+            user_input[feat] = MAPPING[feat][choice]
+
+if st.button("🔍 Analisis Keamanan Konsumsi Jamur"):
+    input_df = pd.DataFrame([user_input])
+    input_encoded = pd.get_dummies(input_df, dtype=int)
+    input_encoded = input_encoded.reindex(columns=feature_columns, fill_value=0)
+
+    pred = model.predict(input_encoded)[0]
+    proba = model.predict_proba(input_encoded)[0]
+
+    st.subheader("📊 Hasil Analisis Model")
+    res_col1, res_col2 = st.columns([1.4, 1])
+
+    with res_col1:
+        with st.container(border=True):
+            if pred == 0:
+                st.success("✅ **AMAN DIKONSUMSI (EDIBLE)**")
+                st.metric("Probabilitas Aman Konsumsi", f"{proba[0]*100:.1f}%")

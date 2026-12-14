@@ -239,7 +239,7 @@ if "answers" not in st.session_state:
 with st.sidebar:
     st.markdown("## ⚙️ Pengaturan")
     st.image(
-        "https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/Amanita_muscaria_3_vliegenzwammen_op_rij.jpg/640px-Amanita_muscaria_3_vliegenzwammen_op_rij.jpg",
+        "jamur_sidebar.png",
         caption="Contoh Morfologi Jamur Liar",
         use_container_width=True
     )
@@ -421,7 +421,7 @@ with tab3:
         with st.container(border=True):
             st.markdown("#### 🍄 Panduan Anatomi Jamur")
             st.image(
-                "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Agaricus_bisporus_Zuchtchampignon.jpg/640px-Agaricus_bisporus_Zuchtchampignon.jpg",
+                "jamur_anatomi",
                 caption="Struktur Tudung, Insang & Batang",
                 use_container_width=True
             )

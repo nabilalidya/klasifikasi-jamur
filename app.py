@@ -374,6 +374,22 @@ if st.button("🔍 Analisis Keamanan Konsumsi Jamur"):
     r1, r2 = st.columns([1.45, 1])
 
     with r1:
-        if pred == 0:
-            st.markdown(
-                f'<div class="res-edible">'
+        with st.container(border=True):
+            if pred == 0:
+                st.markdown('<div class="card-header-navy">✅ STATUS: AMAN DIKONSUMSI (EDIBLE)</div>', unsafe_allow_html=True)
+                st.metric("Tingkat Keyakinan (Probabilitas Aman)", f"{proba[0]*100:.1f}%")
+                st.success("Berdasarkan kombinasi 21 ciri morfologi yang dimasukkan, model memprediksi jamur ini tergolong AMAN DIKONSUMSI.")
+            else:
+                st.markdown('<div class="card-header-navy">⚠️ STATUS: BERACUN / BERBAHAYA (POISONOUS)</div>', unsafe_allow_html=True)
+                st.metric("Tingkat Keyakinan (Probabilitas Beracun)", f"{proba[1]*100:.1f}%")
+                st.error("Berdasarkan kombinasi 21 ciri morfologi yang dimasukkan, model mendeteksi indikasi kuat bahwa jamur ini BERACUN dan tidak aman dikonsumsi.")
+
+    with r2:
+        with st.container(border=True):
+            st.markdown('<div class="card-header-navy">📈 Kinerja Model (Data Uji)</div>', unsafe_allow_html=True)
+            m1, m2 = st.columns(2)
+            m1.metric("Accuracy", f"{metrics['accuracy']*100:.2f}%")
+            m2.metric("Precision", f"{metrics['precision']*100:.2f}%")
+            m1.metric("Recall", f"{metrics['recall']*100:.2f}%")
+            m2.metric("F1-Score", f"{metrics['f1']*100:.2f}%")
+

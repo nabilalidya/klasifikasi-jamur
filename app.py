@@ -219,7 +219,7 @@ def load_and_train(model_name):
         clf = DecisionTreeClassifier(random_state=42)
 
     clf.fit(X_train, y_train)
-       y_pred = clf.predict(X_test)
+    y_pred = clf.predict(X_test)
     metrics = {
         "accuracy": accuracy_score(y_test, y_pred),
         "precision": precision_score(y_test, y_pred),

@@ -219,7 +219,7 @@ def load_and_train(model_name):
         clf = DecisionTreeClassifier(random_state=42)
 
     clf.fit(X_train, y_train)
-    y_pred = clf.predict(X_test)
+       y_pred = clf.predict(X_test)
     metrics = {
         "accuracy": accuracy_score(y_test, y_pred),
         "precision": precision_score(y_test, y_pred),
@@ -237,6 +237,11 @@ if "answers" not in st.session_state:
 
 with st.sidebar:
     st.markdown("## ⚙️ Pengaturan")
+    st.image(
+        "https://wikimedia.org",
+        caption="Contoh Morfologi Jamur Liar",
+        use_container_width=True
+    )
     selected_model = st.radio(
         "Model yang digunakan",
         ["Random Forest", "Decision Tree (Pembanding)"]
@@ -304,7 +309,7 @@ with tab1:
                     curr = st.session_state.answers[feat]
                     st.session_state.answers[feat] = st.selectbox(label, opts, index=opts.index(curr), key=f"in_{feat}")
 
-        if st.button("Lanjut ke Langkah 2 ➔"):
+        if st.button("Lanjut ke Langkah 2 ➔", key="next1"):
             st.session_state.step = 2
             st.rerun()
 
@@ -328,4 +333,99 @@ with tab1:
                     curr = st.session_state.answers[feat]
                     st.session_state.answers[feat] = st.selectbox(label, opts, index=opts.index(curr), key=f"in_{feat}")
 
-        b1, b2 = st.columns(2)
+        col_prev, col_next = st.columns(2)
+        with col_prev:
+            if st.button("⬅ Kembali ke Langkah 1", key="prev2"):
+                st.session_state.step = 1
+                st.rerun()
+        with col_next:
+            if st.button("Lanjut ke Langkah 3 ➔", key="next2"):
+                st.session_state.step = 3
+                st.rerun()
+
+    elif step == 3:
+        st.markdown('<div class="step-banner">Langkah 3 dari 3 • Ciri Batang & Tipe Cincin</div>', unsafe_allow_html=True)
+        with st.container(border=True):
+            c1, c2 = st.columns(2)
+            step3_fields = [
+                ("stalk-shape", "Bentuk Batang (Stalk Shape)"),
+                ("stalk-root", "Bentuk Akar Batang (Stalk Root)"),
+                ("stalk-surface-above-ring", "Permukaan Batang Atas Cincin"),
+                ("stalk-surface-below-ring", "Permukaan Batang Bawah Cincin"),
+                ("stalk-color-above-ring", "Warna Batang Atas Cincin"),
+                ("stalk-color-below-ring", "Warna Batang Bawah Cincin"),
+                ("ring-type", "Tipe Cincin (Ring Type)")
+            ]
+            for idx, (feat, label) in enumerate(step3_fields):
+                target_col = c1 if idx < 4 else c2
+                with target_col:
+                    opts = list(MAPPING[feat].keys())
+                    curr = st.session_state.answers[feat]
+                    st.session_state.answers[feat] = st.selectbox(label, opts, index=opts.index(curr), key=f"in_{feat}")
+
+        col_prev3, col_done = st.columns(2)
+        with col_prev3:
+            if st.button("⬅ Kembali ke Langkah 2", key="prev3"):
+                st.session_state.step = 2
+                st.rerun()
+        with col_done:
+            if st.button("🔍 Analisis Keamanan Jamur", key="analyze_btn"):
+                st.session_state.analyzed = True
+                st.success("✅ Analisis selesai! Silakan klik tab **📊 Hasil dan evaluasi** di atas untuk melihat hasil prediksi.")
+
+with tab2:
+    user_codes = {k: MAPPING[k][v] for k, v in st.session_state.answers.items()}
+    input_df = pd.DataFrame([user_codes])
+    input_encoded = pd.get_dummies(input_df, dtype=int).reindex(columns=feature_columns, fill_value=0)
+
+    pred = model.predict(input_encoded)[0]
+    proba = model.predict_proba(input_encoded)[0]
+
+    r1, r2 = st.columns([1.4, 1])
+    with r1:
+        with st.container(border=True):
+            st.markdown(f"#### Hasil Prediksi ({selected_model})")
+            if pred == 0:
+                st.success("✅ **AMAN DIKONSUMSI (EDIBLE)**")
+                st.metric("Probabilitas Aman Dikonsumsi", f"{proba[0]*100:.1f}%")
+                st.write("Berdasarkan kombinasi 21 ciri morfologi yang Anda pilih, model memprediksi jamur ini tergolong aman dikonsumsi.")
+            else:
+                st.error("⚠️ **BERACUN / BERBAHAYA (POISONOUS)**")
+                st.metric("Probabilitas Beracun", f"{proba[1]*100:.1f}%")
+                st.write("Berdasarkan kombinasi 21 ciri morfologi yang Anda pilih, model mendeteksi indikasi kuat bahwa jamur ini beracun dan tidak aman dikonsumsi.")
+
+    with r2:
+        with st.container(border=True):
+            st.markdown("#### Evaluasi Model (Data Uji)")
+            m1, m2 = st.columns(2)
+            m1.metric("Accuracy", f"{metrics['accuracy']*100:.2f}%")
+            m2.metric("Precision", f"{metrics['precision']*100:.2f}%")
+            m1.metric("Recall", f"{metrics['recall']*100:.2f}%")
+            m2.metric("F1-Score", f"{metrics['f1']*100:.2f}%")
+
+with tab3:
+    t_col1, t_col2 = st.columns([1.5, 1])
+    with t_col1:
+        with st.container(border=True):
+            st.markdown("#### 📖 Tentang Aplikasi MycoGuard")
+            st.write(
+                "Aplikasi ini merupakan bagian dari Laporan Akhir Project mata kuliah Pembelajaran Mesin (Machine Learning) "
+                "di Program Studi Teknik Informatika, Politeknik Caltex Riau."
+            )
+            st.write("- **Penyusun:** Nabila Lidya Ananda (NIM: 2455301132) — Kelas 3 TI E")
+            st.write("- **Dataset:** UCI Mushroom Classification (8.124 sampel, 21 fitur morfologi aktif setelah pembersihan)")
+            st.write("- **Preprocessing:** Imputasi modus pada `stalk-root`, penghapusan `veil-type`, dan One-Hot Encoding (115 fitur biner)")
+            st.write("- **Algoritma Utama:** Random Forest Classifier (100 trees, rasio split 80:20 stratified)")
+    with t_col2:
+        with st.container(border=True):
+            st.markdown("#### 🍄 Panduan Anatomi Jamur")
+            st.image(
+                "https://wikimedia.org",
+                caption="Struktur Tudung, Insang & Batang",
+                use_container_width=True
+            )
+            st.info(
+                "**1. Tudung (Cap):** Bagian atas berbentuk payung.\n\n"
+                "**2. Insang (Gill):** Bilah tipis di bawah tudung penghasil spora.\n\n"
+                "**3. Cincin (Ring):** Sisa selubung yang melingkari batang.\n\n"
+

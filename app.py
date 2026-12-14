@@ -102,6 +102,7 @@ div.stButton > button {
 </style>
 """
 st.markdown(CSS_STYLE, unsafe_allow_html=True)
+
 MAPPING = {
     "cap-shape": {
         "Cembung (Convex - x)": "x", "Lonceng (Bell - b)": "b", "Datar (Flat - f)": "f",
@@ -238,7 +239,7 @@ if "answers" not in st.session_state:
 with st.sidebar:
     st.markdown("## ⚙️ Pengaturan")
     st.image(
-        "https://wikimedia.org",
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/Amanita_muscaria_3_vliegenzwammen_op_rij.jpg/640px-Amanita_muscaria_3_vliegenzwammen_op_rij.jpg",
         caption="Contoh Morfologi Jamur Liar",
         use_container_width=True
     )
@@ -420,7 +421,7 @@ with tab3:
         with st.container(border=True):
             st.markdown("#### 🍄 Panduan Anatomi Jamur")
             st.image(
-                "https://wikimedia.org",
+                "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Agaricus_bisporus_Zuchtchampignon.jpg/640px-Agaricus_bisporus_Zuchtchampignon.jpg",
                 caption="Struktur Tudung, Insang & Batang",
                 use_container_width=True
             )
@@ -428,4 +429,5 @@ with tab3:
                 "**1. Tudung (Cap):** Bagian atas berbentuk payung.\n\n"
                 "**2. Insang (Gill):** Bilah tipis di bawah tudung penghasil spora.\n\n"
                 "**3. Cincin (Ring):** Sisa selubung yang melingkari batang.\n\n"
-
+                "**4. Batang (Stalk):** Penopang tudung dari permukaan tanah."
+            )

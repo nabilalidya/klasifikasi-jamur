@@ -6,22 +6,18 @@ from sklearn.preprocessing import LabelEncoder
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score
 
-# Konfigurasi Halaman
 st.set_page_config(
     page_title="MycoGuard - Klasifikasi Keamanan Jamur",
     page_icon="🍄",
     layout="wide"
 )
 
-# Custom CSS: Perpaduan Warna Navy & Biru Muda
-st.markdown("""
-<style>
-    /* Background Utama */
+st.markdown(
+    """
+    <style>
     .stApp {
         background-color: #F0F7FF;
     }
-    
-    /* Header Banner */
     .hero-banner {
         background: linear-gradient(135deg, #0B192C 0%, #1E3E62 65%, #3B82F6 100%);
         padding: 2.2rem 2.5rem;
@@ -54,8 +50,6 @@ st.markdown("""
         margin-top: 0.4rem;
         margin-bottom: 0;
     }
-
-    /* Card Container */
     .custom-card {
         background-color: #FFFFFF;
         padding: 1.5rem;
@@ -72,8 +66,6 @@ st.markdown("""
         border-bottom: 2px solid #E0F2FE;
         padding-bottom: 0.4rem;
     }
-
-    /* Hasil Prediksi */
     .result-safe {
         background: linear-gradient(135deg, #E0F2FE 0%, #BAE6FD 100%);
         border-left: 6px solid #0284C7;
@@ -97,8 +89,6 @@ st.markdown("""
         color: #0B192C;
         box-shadow: 0 4px 12px rgba(11, 25, 44, 0.05);
     }
-
-    /* Tombol Prediksi */
     div.stButton > button:first-child {
         background: linear-gradient(90deg, #0B192C 0%, #1D4ED8 100%);
         color: white;
@@ -114,8 +104,6 @@ st.markdown("""
         background: linear-gradient(90deg, #1E3A8A 0%, #2563EB 100%);
         box-shadow: 0 6px 18px rgba(29, 78, 216, 0.3);
     }
-
-    /* Kotak Peringatan */
     .disclaimer-box {
         background-color: #E0F2FE;
         border: 1px solid #7DD3FC;
@@ -125,10 +113,11 @@ st.markdown("""
         font-size: 0.88rem;
         margin-bottom: 1.5rem;
     }
-</style>
-""", unsafe_allow_html=True)
+    </style>
+    """,
+    unsafe_allow_html=True
+)
 
-# Kamus Mapping Label Bahasa Indonesia -> Kode Dataset UCI
 MAPPING = {
     "cap-shape": {
         "Cembung (Convex - x)": "x", "Lonceng (Bell - b)": "b", "Datar (Flat - f)": "f",
@@ -224,27 +213,25 @@ MAPPING = {
 @st.cache_resource
 def load_and_train_model():
     df = pd.read_csv("mushrooms.csv")
-    
-    # Data Cleaning (sesuai Progress 1 & 2)
     df['stalk-root'] = df['stalk-root'].replace('?', np.nan)
     modus_stalk = df['stalk-root'].mode()[0]
     df['stalk-root'] = df['stalk-root'].fillna(modus_stalk)
     df_clean = df.drop(columns=['veil-type'])
-    
+
     X = df_clean.drop(columns=['class'])
     y = df_clean['class']
-    
+
     le = LabelEncoder()
-    y_encoded = le.fit_transform(y) # e=0, p=1
+    y_encoded = le.fit_transform(y)
     X_encoded = pd.get_dummies(X, drop_first=False, dtype=int)
-    
+
     X_train, X_test, y_train, y_test = train_test_split(
         X_encoded, y_encoded, test_size=0.2, random_state=42, stratify=y_encoded
     )
-    
+
     rf = RandomForestClassifier(n_estimators=100, random_state=42)
     rf.fit(X_train, y_train)
-    
+
     y_pred = rf.predict(X_test)
     metrics = {
         "accuracy": accuracy_score(y_test, y_pred),
@@ -256,15 +243,24 @@ def load_and_train_model():
 
 model, feature_columns, metrics = load_and_train_model()
 
-# --- HEADER ---
-st.markdown("""
-<div class="hero-banner">
-    <div class="hero-badge">🍄 MACHINE LEARNING • ACADEMIC PROJECT • 3 TIE</div>
-    <h1 class="hero-title">MycoGuard: Klasifikasi Keamanan Konsumsi Jamur</h1>
-    <p class="hero-subtitle">Sistem pendukung keputusan berbasis algoritma <b>Random Forest Classifier</b> untuk memprediksi jamur aman konsumsi (Edible) atau beracun (Poisonous) berdasarkan ciri fisik morfologi.</p>
-    <p style="font-size: 0.85rem; color: #93C5FD; margin-top: 0.8rem; margin-bottom: 0;">Disusun oleh: <b>Nabila Lidya Ananda (2455301132)</b> • Politeknik Caltex Riau</p>
-</div>
-""", unsafe_allow_html=True)
+st.markdown(
+    """
+    <div class="hero-banner">
+        <div class="hero-badge">🍄 MACHINE LEARNING • ACADEMIC PROJECT • 3 TIE</div>
+        <h1 class="hero-title">MycoGuard: Klasifikasi Keamanan Konsumsi Jamur</h1>
+        <p class="hero-subtitle">Sistem pendukung keputusan berbasis algoritma <b>Random Forest Classifier</b> untuk memprediksi jamur aman konsumsi (Edible) atau beracun (Poisonous) berdasarkan ciri fisik morfologi.</p>
+        <p style="font-size: 0.85rem; color: #93C5FD; margin-top: 0.8rem; margin-bottom: 0;">Disusun oleh: <b>Nabila Lidya Ananda (2455301132)</b> • Politeknik Caltex Riau</p>
+    </div>
+    """,
+    unsafe_allow_html=True
+)
 
-st.markdown("""
-<div class="disclaimer-box">
+st.markdown(
+    """
+    <div class="disclaimer-box">
+        ℹ️ <b>Catatan Akademik:</b> Aplikasi ini merupakan prototipe eksperimen mata kuliah Machine Learning menggunakan dataset UCI Mushroom Classification (8.124 sampel) dan tidak menggantikan verifikasi ahli mikologi di lapangan.
+    </div>
+    """,
+    unsafe_allow_html=True
+)
+

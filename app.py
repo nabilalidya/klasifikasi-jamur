@@ -421,10 +421,11 @@ with tab3:
         with st.container(border=True):
             st.markdown("#### 🍄 Panduan Anatomi Jamur")
             st.image(
-                "jamur_anatomi",
+                "jamur_anatomi.png",
                 caption="Struktur Tudung, Insang & Batang",
                 use_container_width=True
             )
+
             st.info(
                 "**1. Tudung (Cap):** Bagian atas berbentuk payung.\n\n"
                 "**2. Insang (Gill):** Bilah tipis di bawah tudung penghasil spora.\n\n"

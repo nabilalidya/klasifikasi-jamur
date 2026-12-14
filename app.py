@@ -4,10 +4,11 @@ import numpy as np
 from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import LabelEncoder
 from sklearn.ensemble import RandomForestClassifier
+from sklearn.tree import DecisionTreeClassifier
 from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score
 
 st.set_page_config(
-    page_title="MycoGuard AI - Klasifikasi Keamanan Jamur",
+    page_title="MycoGuard - Klasifikasi Keamanan Jamur",
     page_icon="🍄",
     layout="wide"
 )
@@ -15,150 +16,88 @@ st.set_page_config(
 CSS_STYLE = """
 <style>
 .stApp {
-    background: linear-gradient(160deg, #E0F2FE 0%, #BAE6FD 45%, #93C5FD 100%);
-    color: #091526;
+    background: linear-gradient(165deg, #EFF6FF 0%, #DBEAFE 55%, #BFDBFE 100%);
+    color: #0B192C;
 }
-header[data-testid="stHeader"] {
-    background: transparent;
+section[data-testid="stSidebar"] {
+    background: linear-gradient(180deg, #091526 0%, #172E4D 100%);
+    border-right: 2px solid #38BDF8;
 }
-.navy-hero {
-    background: linear-gradient(125deg, #061124 0%, #0F294A 50%, #1D4ED8 100%);
-    padding: 2.2rem 2.5rem;
+section[data-testid="stSidebar"] * {
+    color: #E0F2FE !important;
+}
+section[data-testid="stSidebar"] div.stButton > button {
+    background: rgba(56, 189, 248, 0.18) !important;
+    border: 1px solid #38BDF8 !important;
+    color: #FFFFFF !important;
+    border-radius: 10px !important;
+    width: 100%;
+}
+.hero-box {
+    background: linear-gradient(135deg, #091526 0%, #172E4D 60%, #1D4ED8 100%);
+    padding: 2rem 2.2rem;
     border-radius: 18px;
-    color: #FFFFFF;
     border: 1.5px solid #7DD3FC;
-    box-shadow: 0 14px 32px rgba(6, 17, 36, 0.28);
+    box-shadow: 0 12px 28px rgba(9, 21, 38, 0.22);
     margin-bottom: 1.2rem;
+    color: #FFFFFF;
 }
-.hero-tag {
-    background: linear-gradient(90deg, rgba(56,189,248,0.25), rgba(14,165,233,0.15));
+.badge-top {
+    background-color: rgba(186, 230, 253, 0.18);
     color: #7DD3FC;
-    padding: 5px 14px;
+    padding: 4px 14px;
     border-radius: 999px;
-    font-size: 0.78rem;
+    font-size: 0.8rem;
     font-weight: 700;
-    letter-spacing: 0.8px;
-    display: inline-block;
     border: 1px solid #38BDF8;
+    display: inline-block;
     margin-bottom: 0.7rem;
 }
-.hero-h1 {
-    font-size: 2.1rem;
-    font-weight: 800;
-    margin: 0;
-    background: linear-gradient(90deg, #FFFFFF 0%, #BAE6FD 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+.pill-row {
+    margin-top: 1rem;
 }
-.hero-desc {
+.pill-item {
+    background-color: rgba(224, 242, 254, 0.15);
     color: #E0F2FE;
-    font-size: 0.98rem;
-    margin-top: 0.5rem;
-    margin-bottom: 0.6rem;
+    padding: 5px 13px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    border: 1px solid rgba(125, 211, 252, 0.45);
+    margin-right: 8px;
+    display: inline-block;
 }
-.hero-author {
-    color: #7DD3FC;
-    font-size: 0.85rem;
-    margin: 0;
-}
-.note-banner {
-    background: linear-gradient(90deg, #0F294A 0%, #1E3A8A 100%);
-    color: #F0F9FF;
-    padding: 0.9rem 1.3rem;
+.disclaimer-card {
+    background: linear-gradient(90deg, #DBEAFE 0%, #E0F2FE 100%);
+    border: 1.5px solid #1D4ED8;
+    border-left: 6px solid #091526;
+    padding: 0.9rem 1.2rem;
     border-radius: 12px;
-    border-left: 6px solid #38BDF8;
+    color: #091526;
     font-size: 0.88rem;
-    margin-bottom: 1.4rem;
-    box-shadow: 0 6px 16px rgba(15, 41, 74, 0.18);
-}
-.stat-card {
-    background: linear-gradient(145deg, #091526 0%, #173459 100%);
-    padding: 1.1rem 1.3rem;
-    border-radius: 14px;
-    border: 1px solid #38BDF8;
-    color: #FFFFFF;
-    text-align: center;
-    box-shadow: 0 8px 18px rgba(9, 21, 36, 0.18);
     margin-bottom: 1.2rem;
 }
-.stat-num {
-    font-size: 1.65rem;
-    font-weight: 800;
-    color: #7DD3FC;
-    margin: 0;
-}
-.stat-lbl {
-    font-size: 0.8rem;
-    color: #E0F2FE;
-    margin: 0.2rem 0 0 0;
-}
 div[data-testid="stVerticalBlockBorderWrapper"] {
-    background: linear-gradient(180deg, rgba(224, 242, 254, 0.85) 0%, rgba(186, 230, 253, 0.75) 100%);
-    border: 1.5px solid #0F294A;
+    background: linear-gradient(180deg, rgba(239, 246, 255, 0.9) 0%, rgba(219, 234, 254, 0.85) 100%);
+    border: 1.5px solid #1E3A8A;
     border-radius: 16px;
-    padding: 1rem;
-    box-shadow: 0 8px 20px rgba(15, 41, 74, 0.1);
+    padding: 1.2rem;
 }
-.card-header-navy {
+.step-banner {
     background: linear-gradient(90deg, #091526 0%, #1E3A8A 100%);
     color: #E0F2FE;
-    padding: 0.65rem 1rem;
+    padding: 0.65rem 1.1rem;
     border-radius: 10px;
     font-weight: 700;
-    font-size: 0.98rem;
-    margin-bottom: 0.9rem;
-    border-left: 4px solid #38BDF8;
-}
-label[data-testid="stWidgetLabel"] p {
-    color: #091526 !important;
-    font-weight: 600 !important;
-    font-size: 0.88rem !important;
-}
-div[data-baseweb="select"] > div {
-    background: linear-gradient(90deg, #F0F9FF 0%, #E0F2FE 100%) !important;
-    border: 1.5px solid #1D4ED8 !important;
-    border-radius: 9px !important;
-    color: #091526 !important;
+    margin-bottom: 1rem;
+    border-left: 5px solid #38BDF8;
 }
 div.stButton > button {
-    background: linear-gradient(90deg, #061124 0%, #1E3A8A 50%, #0284C7 100%);
+    background: linear-gradient(90deg, #091526 0%, #1D4ED8 100%);
     color: #FFFFFF;
-    font-weight: 800;
-    border: 1.5px solid #7DD3FC;
-    border-radius: 12px;
-    padding: 0.85rem 2rem;
-    width: 100%;
-    font-size: 1.08rem;
-    margin-top: 1rem;
-    box-shadow: 0 10px 22px rgba(6, 17, 36, 0.25);
-}
-div.stButton > button:hover {
-    background: linear-gradient(90deg, #1E3A8A 0%, #0284C7 100%);
-    border-color: #FFFFFF;
-}
-.res-edible {
-    background: linear-gradient(135deg, #0284C7 0%, #0369A1 55%, #0F294A 100%);
-    padding: 1.8rem;
-    border-radius: 16px;
-    color: #FFFFFF;
-    border: 2px solid #BAE6FD;
-    box-shadow: 0 12px 26px rgba(2, 132, 199, 0.3);
-}
-.res-poison {
-    background: linear-gradient(135deg, #061124 0%, #0F294A 60%, #1E3A8A 100%);
-    padding: 1.8rem;
-    border-radius: 16px;
-    color: #F0F9FF;
-    border: 2px solid #38BDF8;
-    box-shadow: 0 12px 26px rgba(6, 17, 36, 0.35);
-}
-.perf-panel {
-    background: linear-gradient(160deg, #091526 0%, #172E4D 100%);
-    padding: 1.6rem;
-    border-radius: 16px;
-    color: #E0F2FE;
-    border: 1.5px solid #38BDF8;
-    box-shadow: 0 10px 24px rgba(9, 21, 36, 0.22);
+    font-weight: 700;
+    border-radius: 10px;
+    border: 1px solid #7DD3FC;
+    padding: 0.6rem 1.4rem;
 }
 </style>
 """
@@ -257,11 +196,10 @@ MAPPING = {
 }
 
 @st.cache_resource
-def load_and_train_model():
+def load_and_train(model_name):
     df = pd.read_csv("mushrooms.csv")
     df['stalk-root'] = df['stalk-root'].replace('?', np.nan)
-    modus_stalk = df['stalk-root'].mode()[0]
-    df['stalk-root'] = df['stalk-root'].fillna(modus_stalk)
+    df['stalk-root'] = df['stalk-root'].fillna(df['stalk-root'].mode()[0])
     df_clean = df.drop(columns=['veil-type'])
 
     X = df_clean.drop(columns=['class'])
@@ -275,121 +213,119 @@ def load_and_train_model():
         X_encoded, y_encoded, test_size=0.2, random_state=42, stratify=y_encoded
     )
 
-    rf = RandomForestClassifier(n_estimators=100, random_state=42)
-    rf.fit(X_train, y_train)
+    if model_name == "Random Forest":
+        clf = RandomForestClassifier(n_estimators=100, random_state=42)
+    else:
+        clf = DecisionTreeClassifier(random_state=42)
 
-    y_pred = rf.predict(X_test)
+    clf.fit(X_train, y_train)
+    y_pred = clf.predict(X_test)
     metrics = {
         "accuracy": accuracy_score(y_test, y_pred),
         "precision": precision_score(y_test, y_pred),
         "recall": recall_score(y_test, y_pred),
         "f1": f1_score(y_test, y_pred)
     }
-    return rf, X_encoded.columns, metrics
+    return clf, X_encoded.columns, metrics
 
-model, feature_columns, metrics = load_and_train_model()
+if "step" not in st.session_state:
+    st.session_state.step = 1
+if "analyzed" not in st.session_state:
+    st.session_state.analyzed = False
+if "answers" not in st.session_state:
+    st.session_state.answers = {k: list(v.keys())[0] for k, v in MAPPING.items()}
+
+with st.sidebar:
+    st.markdown("## ⚙️ Pengaturan")
+    selected_model = st.radio(
+        "Model yang digunakan",
+        ["Random Forest", "Decision Tree (Pembanding)"]
+    )
+    if st.button("↺ Kembali ke langkah awal"):
+        st.session_state.step = 1
+        st.session_state.analyzed = False
+        st.rerun()
+
+    st.markdown("---")
+    st.caption(
+        "Model dilatih ulang dari dataset UCI Mushroom (8.124 sampel) saat aplikasi dibuka, "
+        "dengan langkah yang sama seperti pada notebook (cleaning, one-hot encoding, split 80:20)."
+    )
+    st.caption("Disusun oleh: **Nabila Lidya Ananda (2455301132)** • 3 TI E")
+
+model, feature_columns, metrics = load_and_train(selected_model)
 
 HERO_HTML = """
-<div class="navy-hero">
-    <div class="hero-tag">🍄 MACHINE LEARNING • ACADEMIC PROJECT • 3 TIE</div>
-    <h1 class="hero-h1">MycoGuard: Klasifikasi Keamanan Konsumsi Jamur</h1>
-    <p class="hero-desc">Sistem pendukung keputusan berbasis <b>Random Forest Classifier</b> untuk mendeteksi keamanan konsumsi jamur berdasarkan 21 ciri fisik morfologi.</p>
-    <p class="hero-author">Disusun oleh: <b>Nabila Lidya Ananda (2455301132)</b> • Program Studi Teknik Informatika • Politeknik Caltex Riau</p>
+<div class="hero-box">
+    <div class="badge-top">🍄 Klasifikasi Keamanan Konsumsi Jamur</div>
+    <h1 style="margin:0; font-size:2.1rem; font-weight:800;">MycoGuard: Deteksi Aman atau Beracun</h1>
+    <p style="margin:0.4rem 0 0 0; color:#E0F2FE; font-size:1rem;">
+        Gambaran pola keamanan konsumsi jamur berdasarkan 21 ciri fisik morfologi menggunakan algoritma Machine Learning.
+    </p>
+    <div class="pill-row">
+        <span class="pill-item">3 langkah mudah</span>
+        <span class="pill-item">Data UCI Mushroom (8.124)</span>
+        <span class="pill-item">Random Forest Classifier</span>
+    </div>
 </div>
-<div class="note-banner">
-    ℹ️ <b>Informasi Penting:</b> Aplikasi ini merupakan prototipe akademik menggunakan dataset UCI Mushroom Classification (8.124 sampel) dan tidak menggantikan verifikasi ahli mikologi di lapangan.
+<div class="disclaimer-card">
+    ℹ️ <b>Catatan Akademik:</b> Hasil analisis hanya untuk pembelajaran mata kuliah Machine Learning, bukan verifikasi ahli mikologi atau saran medis lapangan.
 </div>
 """
 st.markdown(HERO_HTML, unsafe_allow_html=True)
 
-s1, s2, s3, s4 = st.columns(4)
-with s1:
-    st.markdown('<div class="stat-card"><p class="stat-num">8.124</p><p class="stat-lbl">Total Sampel Jamur</p></div>', unsafe_allow_html=True)
-with s2:
-    st.markdown('<div class="stat-card"><p class="stat-num">21</p><p class="stat-lbl">Atribut Morfologi</p></div>', unsafe_allow_html=True)
-with s3:
-    st.markdown('<div class="stat-card"><p class="stat-num">100 Trees</p><p class="stat-lbl">Random Forest</p></div>', unsafe_allow_html=True)
-with s4:
-    st.markdown('<div class="stat-card"><p class="stat-num">100%</p><p class="stat-lbl">Akurasi Data Uji</p></div>', unsafe_allow_html=True)
+tab1, tab2, tab3 = st.tabs([
+    "🍄 Isi parameter jamur",
+    "📊 Hasil dan evaluasi",
+    "📖 Tentang aplikasi"
+])
 
-st.markdown("### 📋 Input Parameter Ciri Fisik Morfologi Jamur")
+with tab1:
+    step = st.session_state.step
+    st.progress(step / 3)
 
-user_input = {}
-col1, col2, col3 = st.columns(3)
-
-with col1:
-    with st.container(border=True):
-        st.markdown('<div class="card-header-navy">1. Tudung, Aroma & Habitat</div>', unsafe_allow_html=True)
-        for feat, label in [
-            ("odor", "Aroma / Bau Jamur (Odor)"),
-            ("cap-shape", "Bentuk Tudung (Cap Shape)"),
-            ("cap-surface", "Permukaan Tudung (Cap Surface)"),
-            ("cap-color", "Warna Tudung (Cap Color)"),
-            ("bruises", "Memar pada Tubuh (Bruises)"),
-            ("spore-print-color", "Warna Jejak Spora (Spore Print)"),
-            ("habitat", "Habitat Tumbuh (Habitat)")
-        ]:
-            choice = st.selectbox(label, list(MAPPING[feat].keys()), key=feat)
-            user_input[feat] = MAPPING[feat][choice]
-
-with col2:
-    with st.container(border=True):
-        st.markdown('<div class="card-header-navy">2. Insang, Populasi & Selubung</div>', unsafe_allow_html=True)
-        for feat, label in [
-            ("gill-color", "Warna Insang (Gill Color)"),
-            ("gill-size", "Ukuran Insang (Gill Size)"),
-            ("gill-spacing", "Jarak Antar-Insang (Gill Spacing)"),
-            ("gill-attachment", "Perlekatan Insang (Gill Attachment)"),
-            ("population", "Pola Populasi (Population)"),
-            ("veil-color", "Warna Selubung (Veil Color)"),
-            ("ring-number", "Jumlah Cincin (Ring Number)")
-        ]:
-            choice = st.selectbox(label, list(MAPPING[feat].keys()), key=feat)
-            user_input[feat] = MAPPING[feat][choice]
-
-with col3:
-    with st.container(border=True):
-        st.markdown('<div class="card-header-navy">3. Batang & Tipe Cincin</div>', unsafe_allow_html=True)
-        for feat, label in [
-            ("stalk-shape", "Bentuk Batang (Stalk Shape)"),
-            ("stalk-root", "Bentuk Akar Batang (Stalk Root)"),
-            ("stalk-surface-above-ring", "Permukaan Batang Atas Cincin"),
-            ("stalk-surface-below-ring", "Permukaan Batang Bawah Cincin"),
-            ("stalk-color-above-ring", "Warna Batang Atas Cincin"),
-            ("stalk-color-below-ring", "Warna Batang Bawah Cincin"),
-            ("ring-type", "Tipe Cincin (Ring Type)")
-        ]:
-            choice = st.selectbox(label, list(MAPPING[feat].keys()), key=feat)
-            user_input[feat] = MAPPING[feat][choice]
-
-if st.button("🔍 Analisis Keamanan Konsumsi Jamur"):
-    input_df = pd.DataFrame([user_input])
-    input_encoded = pd.get_dummies(input_df, dtype=int)
-    input_encoded = input_encoded.reindex(columns=feature_columns, fill_value=0)
-
-    pred = model.predict(input_encoded)[0]
-    proba = model.predict_proba(input_encoded)[0]
-
-    st.markdown("### 📊 Hasil Analisis Model")
-    r1, r2 = st.columns([1.45, 1])
-
-    with r1:
+    if step == 1:
+        st.markdown('<div class="step-banner">Langkah 1 dari 3 • Ciri Tudung, Aroma & Habitat</div>', unsafe_allow_html=True)
         with st.container(border=True):
-            if pred == 0:
-                st.markdown('<div class="card-header-navy">✅ STATUS: AMAN DIKONSUMSI (EDIBLE)</div>', unsafe_allow_html=True)
-                st.metric("Tingkat Keyakinan (Probabilitas Aman)", f"{proba[0]*100:.1f}%")
-                st.success("Berdasarkan kombinasi 21 ciri morfologi yang dimasukkan, model memprediksi jamur ini tergolong AMAN DIKONSUMSI.")
-            else:
-                st.markdown('<div class="card-header-navy">⚠️ STATUS: BERACUN / BERBAHAYA (POISONOUS)</div>', unsafe_allow_html=True)
-                st.metric("Tingkat Keyakinan (Probabilitas Beracun)", f"{proba[1]*100:.1f}%")
-                st.error("Berdasarkan kombinasi 21 ciri morfologi yang dimasukkan, model mendeteksi indikasi kuat bahwa jamur ini BERACUN dan tidak aman dikonsumsi.")
+            c1, c2 = st.columns(2)
+            step1_fields = [
+                ("odor", "Aroma / Bau Jamur (Odor)"),
+                ("cap-shape", "Bentuk Tudung (Cap Shape)"),
+                ("cap-surface", "Permukaan Tudung (Cap Surface)"),
+                ("cap-color", "Warna Tudung (Cap Color)"),
+                ("bruises", "Memar pada Tubuh (Bruises)"),
+                ("spore-print-color", "Warna Jejak Spora (Spore Print)"),
+                ("habitat", "Habitat Tumbuh (Habitat)")
+            ]
+            for idx, (feat, label) in enumerate(step1_fields):
+                target_col = c1 if idx < 4 else c2
+                with target_col:
+                    opts = list(MAPPING[feat].keys())
+                    curr = st.session_state.answers[feat]
+                    st.session_state.answers[feat] = st.selectbox(label, opts, index=opts.index(curr), key=f"in_{feat}")
 
-    with r2:
+        if st.button("Lanjut ke Langkah 2 ➔"):
+            st.session_state.step = 2
+            st.rerun()
+
+    elif step == 2:
+        st.markdown('<div class="step-banner">Langkah 2 dari 3 • Ciri Insang, Populasi & Selubung</div>', unsafe_allow_html=True)
         with st.container(border=True):
-            st.markdown('<div class="card-header-navy">📈 Kinerja Model (Data Uji)</div>', unsafe_allow_html=True)
-            m1, m2 = st.columns(2)
-            m1.metric("Accuracy", f"{metrics['accuracy']*100:.2f}%")
-            m2.metric("Precision", f"{metrics['precision']*100:.2f}%")
-            m1.metric("Recall", f"{metrics['recall']*100:.2f}%")
-            m2.metric("F1-Score", f"{metrics['f1']*100:.2f}%")
+            c1, c2 = st.columns(2)
+            step2_fields = [
+                ("gill-color", "Warna Insang (Gill Color)"),
+                ("gill-size", "Ukuran Insang (Gill Size)"),
+                ("gill-spacing", "Jarak Antar-Insang (Gill Spacing)"),
+                ("gill-attachment", "Perlekatan Insang (Gill Attachment)"),
+                ("population", "Pola Populasi (Population)"),
+                ("veil-color", "Warna Selubung (Veil Color)"),
+                ("ring-number", "Jumlah Cincin (Ring Number)")
+            ]
+            for idx, (feat, label) in enumerate(step2_fields):
+                target_col = c1 if idx < 4 else c2
+                with target_col:
+                    opts = list(MAPPING[feat].keys())
+                    curr = st.session_state.answers[feat]
+                    st.session_state.answers[feat] = st.selectbox(label, opts, index=opts.index(curr), key=f"in_{feat}")
 
+        b1, b2 = st.columns(2)

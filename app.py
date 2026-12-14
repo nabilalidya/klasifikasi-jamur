@@ -15,31 +15,39 @@ st.set_page_config(
 st.markdown(
     """
     <style>
+    /* Hilangkan putih: Full gradasi biru muda lembut */
     .stApp {
-        background-color: #F0F7FF;
+        background: linear-gradient(180deg, #DBEAFE 0%, #BFDBFE 50%, #E0F2FE 100%);
+        color: #0B192C;
     }
+    header[data-testid="stHeader"] {
+        background-color: rgba(219, 234, 254, 0.8);
+    }
+    
+    /* Banner Utama Navy Gradasi Biru */
     .hero-banner {
-        background: linear-gradient(135deg, #0B192C 0%, #1E3E62 65%, #3B82F6 100%);
+        background: linear-gradient(135deg, #091526 0%, #172E4D 55%, #1D4ED8 100%);
         padding: 2.2rem 2.5rem;
-        border-radius: 16px;
+        border-radius: 18px;
         color: #FFFFFF;
-        margin-bottom: 1.5rem;
-        box-shadow: 0 10px 25px rgba(11, 25, 44, 0.15);
+        margin-bottom: 1.2rem;
+        border: 1px solid #38BDF8;
+        box-shadow: 0 12px 28px rgba(9, 21, 38, 0.22);
     }
     .hero-badge {
-        background-color: rgba(186, 230, 253, 0.2);
+        background-color: rgba(56, 189, 248, 0.2);
         color: #BAE6FD;
-        padding: 4px 12px;
+        padding: 5px 14px;
         border-radius: 20px;
         font-size: 0.78rem;
-        font-weight: 600;
-        letter-spacing: 0.5px;
+        font-weight: 700;
+        letter-spacing: 0.6px;
         display: inline-block;
-        margin-bottom: 0.6rem;
-        border: 1px solid rgba(186, 230, 253, 0.4);
+        margin-bottom: 0.7rem;
+        border: 1px solid #38BDF8;
     }
     .hero-title {
-        font-size: 2.1rem;
+        font-size: 2.15rem;
         font-weight: 800;
         margin: 0;
         color: #FFFFFF;
@@ -47,71 +55,96 @@ st.markdown(
     .hero-subtitle {
         font-size: 1rem;
         color: #E0F2FE;
-        margin-top: 0.4rem;
+        margin-top: 0.45rem;
         margin-bottom: 0;
     }
-    .custom-card {
-        background-color: #FFFFFF;
-        padding: 1.5rem;
-        border-radius: 14px;
-        border-top: 4px solid #0B192C;
-        box-shadow: 0 4px 15px rgba(11, 25, 44, 0.06);
-        margin-bottom: 1.2rem;
-    }
-    .section-title {
-        color: #0B192C;
-        font-size: 1.1rem;
-        font-weight: 700;
-        margin-bottom: 1rem;
-        border-bottom: 2px solid #E0F2FE;
-        padding-bottom: 0.4rem;
-    }
-    .result-safe {
-        background: linear-gradient(135deg, #E0F2FE 0%, #BAE6FD 100%);
-        border-left: 6px solid #0284C7;
-        padding: 1.5rem;
-        border-radius: 12px;
-        color: #0C4A6E;
-    }
-    .result-poison {
-        background: linear-gradient(135deg, #1E293B 0%, #0F172A 100%);
+
+    /* Kotak Peringatan Biru Muda & Navy */
+    .disclaimer-box {
+        background: linear-gradient(90deg, #172E4D 0%, #1E3A8A 100%);
         border-left: 6px solid #38BDF8;
-        padding: 1.5rem;
+        color: #F0F9FF;
+        padding: 0.95rem 1.3rem;
         border-radius: 12px;
-        color: #F8FAFC;
+        font-size: 0.9rem;
+        margin-bottom: 1.5rem;
+        box-shadow: 0 4px 12px rgba(9, 21, 38, 0.12);
     }
-    .metrics-card {
-        background-color: #FFFFFF;
-        border: 1px solid #BAE6FD;
-        border-top: 5px solid #1E3E62;
-        padding: 1.5rem;
-        border-radius: 12px;
-        color: #0B192C;
-        box-shadow: 0 4px 12px rgba(11, 25, 44, 0.05);
-    }
-    div.stButton > button:first-child {
-        background: linear-gradient(90deg, #0B192C 0%, #1D4ED8 100%);
-        color: white;
+
+    /* Header Section Form */
+    .form-header {
+        background-color: #0B192C;
+        color: #E0F2FE;
+        padding: 0.7rem 1.1rem;
+        border-radius: 10px 10px 0 0;
         font-weight: 700;
-        border: none;
-        padding: 0.75rem 2rem;
-        border-radius: 10px;
+        font-size: 1rem;
+        border-bottom: 3px solid #38BDF8;
+        margin-top: 0.5rem;
+    }
+
+    /* Styling Container Form & Selectbox (Tanpa Putih) */
+    div[data-testid="stVerticalBlockBorderWrapper"] {
+        background-color: rgba(186, 230, 253, 0.55);
+        border: 1.5px solid #1E3A8A;
+        border-radius: 14px;
+        padding: 1rem;
+    }
+    label[data-testid="stWidgetLabel"] p {
+        color: #0B192C !important;
+        font-weight: 600 !important;
+        font-size: 0.9rem !important;
+    }
+    div[data-baseweb="select"] > div {
+        background-color: #E0F2FE !important;
+        border: 1.5px solid #1E3A8A !important;
+        border-radius: 8px !important;
+        color: #0B192C !important;
+        font-weight: 500 !important;
+    }
+
+    /* Tombol Prediksi Navy */
+    div.stButton > button:first-child {
+        background: linear-gradient(90deg, #091526 0%, #1E3A8A 50%, #0284C7 100%);
+        color: #FFFFFF;
+        font-weight: 800;
+        border: 1.5px solid #7DD3FC;
+        padding: 0.85rem 2rem;
+        border-radius: 12px;
         width: 100%;
-        font-size: 1.05rem;
-        transition: all 0.3s ease;
+        font-size: 1.1rem;
+        margin-top: 1rem;
+        box-shadow: 0 8px 20px rgba(9, 21, 38, 0.25);
     }
     div.stButton > button:first-child:hover {
-        background: linear-gradient(90deg, #1E3A8A 0%, #2563EB 100%);
-        box-shadow: 0 6px 18px rgba(29, 78, 216, 0.3);
+        background: linear-gradient(90deg, #1E3A8A 0%, #0284C7 100%);
+        border-color: #FFFFFF;
     }
-    .disclaimer-box {
-        background-color: #E0F2FE;
-        border: 1px solid #7DD3FC;
-        color: #0B192C;
-        padding: 0.9rem 1.2rem;
-        border-radius: 10px;
-        font-size: 0.88rem;
-        margin-bottom: 1.5rem;
+
+    /* Kartu Hasil Prediksi */
+    .result-safe {
+        background: linear-gradient(135deg, #0284C7 0%, #0369A1 100%);
+        border: 2px solid #BAE6FD;
+        padding: 1.6rem;
+        border-radius: 14px;
+        color: #FFFFFF;
+        box-shadow: 0 8px 20px rgba(2, 132, 199, 0.25);
+    }
+    .result-poison {
+        background: linear-gradient(135deg, #091526 0%, #172554 100%);
+        border: 2px solid #38BDF8;
+        padding: 1.6rem;
+        border-radius: 14px;
+        color: #F0F9FF;
+        box-shadow: 0 8px 20px rgba(9, 21, 38, 0.3);
+    }
+    .metrics-box {
+        background: linear-gradient(135deg, #172E4D 0%, #0B192C 100%);
+        border: 1.5px solid #38BDF8;
+        padding: 1.5rem;
+        border-radius: 14px;
+        color: #E0F2FE;
+        box-shadow: 0 8px 20px rgba(9, 21, 38, 0.2);
     }
     </style>
     """,
@@ -240,27 +273,4 @@ def load_and_train_model():
         "f1": f1_score(y_test, y_pred)
     }
     return rf, X_encoded.columns, metrics
-
-model, feature_columns, metrics = load_and_train_model()
-
-st.markdown(
-    """
-    <div class="hero-banner">
-        <div class="hero-badge">🍄 MACHINE LEARNING • ACADEMIC PROJECT • 3 TIE</div>
-        <h1 class="hero-title">MycoGuard: Klasifikasi Keamanan Konsumsi Jamur</h1>
-        <p class="hero-subtitle">Sistem pendukung keputusan berbasis algoritma <b>Random Forest Classifier</b> untuk memprediksi jamur aman konsumsi (Edible) atau beracun (Poisonous) berdasarkan ciri fisik morfologi.</p>
-        <p style="font-size: 0.85rem; color: #93C5FD; margin-top: 0.8rem; margin-bottom: 0;">Disusun oleh: <b>Nabila Lidya Ananda (2455301132)</b> • Politeknik Caltex Riau</p>
-    </div>
-    """,
-    unsafe_allow_html=True
-)
-
-st.markdown(
-    """
-    <div class="disclaimer-box">
-        ℹ️ <b>Catatan Akademik:</b> Aplikasi ini merupakan prototipe eksperimen mata kuliah Machine Learning menggunakan dataset UCI Mushroom Classification (8.124 sampel) dan tidak menggantikan verifikasi ahli mikologi di lapangan.
-    </div>
-    """,
-    unsafe_allow_html=True
-)
 
